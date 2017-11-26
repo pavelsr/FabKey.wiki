@@ -10,3 +10,36 @@ Running on clean Raspbian
 curl -sSL https://get.docker.com | sh
 docker run -t -e "FABKEY_BOT_TOKEN=441592632:AAEACcNg6CXM_As4-zg4m68WrChis547izr" -e "FABKEY_DBI=dbi:SQLite:dbname=skud.db" --privileged pavelsr/fabkey
 ```
+
+Dockerfile:
+
+```
+FROM armhf/alpine
+
+LABEL maintainer "Pavel Serikov <pavelsr@cpan.org>"
+
+COPY cpanfile ./
+
+RUN apk update && \
+    apk add perl perl-dev g++ make wget curl wiringpi openssl openssl-dev && \
+    curl -L https://cpanmin.us | perl - App::cpanminus && \
+    rm -rf /root/.cpanm/* /usr/local/share/man/* && \
+    mkdir /fabkey
+
+RUN cpanm Device::SerialPort
+RUN cpanm DBI
+RUN cpanm DBD::SQLite
+RUN cpanm Data::Dumper
+RUN cpanm JSON::MaybeXS
+RUN cpanm WWW::Telegram::BotAPI
+RUN cpanm Telegram::Bot::Message
+RUN cpanm Telegram::BotKit::Sessions
+RUN cpanm Telegram::BotKit::Keyboards
+
+COPY . /fabkey/
+
+CMD ["perl", "bot_embedded.pl", "daemon", "-l", "http://*:8080"]
+WORKDIR /fabkey
+
+EXPOSE 8080
+```
