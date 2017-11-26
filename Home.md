@@ -9,7 +9,7 @@ Running on clean Raspbian
 ```
 curl -sSL https://get.docker.com | sh
 # execute in folder where db placed
-docker run -t --name fabkey -e "FABKEY_BOT_TOKEN=441592632:AAEACcNg6CXM_As4-zg4m68WrChis547izr" -e "FABKEY_DBI=dbi:SQLite:dbname=skud.db" --privileged pavelsr/fabkey -v ${PWD}/skud.db:/fabkey/skud.db
+docker run -t --name fabkey -e "FABKEY_BOT_TOKEN=441592632:AAEACcNg6CXM_As4-zg4m68WrChis547izr" -e "FABKEY_DBI=dbi:SQLite:dbname=skud.db" --privileged -v ${PWD}/skud.db:/fabkey/skud.db pavelsr/fabkey
 docker exec -it fabkey ./deploy_db.pl
 ```
 
